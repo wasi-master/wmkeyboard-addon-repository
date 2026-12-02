@@ -2,7 +2,7 @@
 
 Version 1 · status: **implemented** — shipping in WM Keyboard
 
-WM Keyboard can install extra **themes, layouts, dictionaries, snippet packs, sticker packs, icon packs, fonts, emoji fonts and key sounds** from the web. Anyone can publish these by putting a small **manifest** and the addon files in a public Git repository (GitHub, GitLab, a raw host — anything that serves files over `https`). Users add a repository by pasting its URL into the app.
+WM Keyboard can install extra **themes, layouts, dictionaries, snippet packs, sticker packs, icon packs, fonts, emoji fonts, key sounds and vocabulary packs** from the web. Anyone can publish these by putting a small **manifest** and the addon files in a public Git repository (GitHub, GitLab, a raw host — anything that serves files over `https`). Users add a repository by pasting its URL into the app.
 
 A repository is nothing more than an **index over files the app already knows how to import** — the addon files are the same formats the app produces when you export a theme/layout/etc. from the app itself. There is no packaging, signing or build step.
 
@@ -285,9 +285,9 @@ Relative paths resolve against that manifest URL's directory. **`https` only** �
 | `emoji_font` | `*.ttf`, `*.otf` | A font whose glyphs are emoji — Twemoji, OpenMoji and the like. Same file format as `font`, kept a separate type because it is chosen in a different place (Emoji settings, not the key-label pickers) and because a colour emoji font on the key labels is not a choice anyone makes on purpose. Colour builds (`COLR`/`CBDT`) draw in colour on Android 8+; a monochrome outline build takes the keyboard's text colour. **Installing one switches to it**, since there is exactly one slot it can go in. Up to 256 MB (64 MB for a `font`); apps before version code 46 take 64 MB, so give a larger build `"minAppVersion": 46`. |
 | `sound` | `*.mp3` | A single short key-press sound. Keep it under ~300 ms and a few tens of KB: it is loaded into a `SoundPool` and replayed on every keystroke. |
 | `plugin` | `*.wmplugin` | ZIP archive containing a `plugin.json` manifest (`"format":"wmkeyboard-plugin"`) and a Python script. **The only payload that is code rather than data** — see [Plugins](#plugins). |
-| `vocabulary` | `*.wmvocab.json` (may be gzipped as `.wmvocab.json.gz`) | Envelope `{ "format":"wmkeyboard-vocab", "version":1, "pack": { "id", "name", "langId", … }, "words": [ { "word", "pos", "ipa", "senses", "synonyms", "antonyms", "triggers", … } ] }` — the app's own vocabulary-pack format, the same file it writes when you export a list you made in the app. **`langId` is required**, like a dictionary. The full record shape is documented in the [wmkeyboard-data repository](https://github.com/wasi-master/wmkeyboard-data/tree/main/vocab). |
+| `vocabulary` | `*.wmvocab.json` (may be gzipped as `.wmvocab.json.gz`) | Envelope `{ "format":"wmkeyboard-vocab", "version":1, "pack": { "id", "name", "langId", … }, "words": [ { "word", "pos", "ipa", "senses", "synonyms", "antonyms", "triggers", … } ] }` — the app's own vocabulary-pack format, the same file it writes when you export a list you made in the app. **`langId` is required**, like a dictionary. At most 8 MB as downloaded and 8 MB once inflated, and the app reads the first 5,000 words; app version code 14 (0.5.3) is the first to install one. The full record shape is documented in the [wmkeyboard-data repository](https://github.com/wasi-master/wmkeyboard-data/tree/main/vocab). |
 
-To make a theme/layout/snippet/sticker/icon payload, just **export it from the app** and drop the file into your repo — the exported files already match these formats.
+To make a theme/layout/snippet/sticker/icon/vocabulary payload, just **export it from the app** and drop the file into your repo — the exported files already match these formats.
 
 
 ### Plugins
@@ -518,7 +518,8 @@ until the user taps **Add**.
    after every payload change and it keeps them current.
 4. State a licence on every addon — `license`, and `licenseFile` when you have the text.
 5. Validate: `python3 tools/validate.py` runs the JSON Schema plus the file-existence and
-   checksum checks a schema can't express.
+   checksum checks a schema can't express. It also reads each local vocabulary pack the way
+   the app does and prints its card count.
 6. Push to a public `https` host and share the repo URL.
 
 See also: [CLIENT_DESIGN.md](CLIENT_DESIGN.md) for how the app fetches, resolves and installs these.

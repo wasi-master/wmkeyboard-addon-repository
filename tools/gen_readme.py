@@ -42,7 +42,7 @@ table_md = "\n".join(rows)
 readme_content = f"""<div align="center">
   <img src="icon.png" width="128" height="128" alt="WM Keyboard Icon" />
   <h1>WM Keyboard Official Addons</h1>
-  <p>Official addon repository for WM Keyboard: themes, layouts, dictionaries, snippet packs, stickers, icon packs, fonts, emoji fonts, key sounds and Python plugins.</p>
+  <p>Official addon repository for WM Keyboard: themes, layouts, dictionaries, snippet packs, stickers, icon packs, fonts, emoji fonts, key sounds, vocabulary packs and Python plugins.</p>
   <a href="{open_link()}"><img src="https://wmkeyboard.app/badges/add-repository.png" alt="Add repository to WM Keyboard" height="72"></a>
   <p><sub>WM Keyboard lists this repository under <b>Settings → Addons</b> on its own. You only need the badge if you removed it.</sub></p>
 </div>
@@ -90,12 +90,45 @@ Everything is indexed by [`wmkeyboard-repo.json`](wmkeyboard-repo.json) at the r
 
 **LeanType sound packs.** 22 synthesised packs from [LeanType-SoundPacks](https://github.com/LeanBitLab/LeanType-SoundPacks), CC0 ([`sound_packs/LEANTYPE-SOUNDS-LICENSE.txt`](sound_packs/LEANTYPE-SOUNDS-LICENSE.txt)). The audio is unchanged; [`tools/import_leantype_sounds.py`](tools/import_leantype_sounds.py) only rewrites the manifest.
 
+**Vocabulary packs.** **Magoosh GRE 1000** is a study list for the Vocabulary tool: each word with its senses, examples, pronunciation, synonyms and a mnemonic. The pack itself lives in [wmkeyboard-data](https://github.com/wasi-master/wmkeyboard-data/tree/main/vocab), and its definitions come from Wiktionary (CC BY-SA 3.0, via kaikki.org) with WordNet 3.0 filling gaps. Packs people send in go in `vocabulary/`; see [Sending a vocabulary pack](#sending-a-vocabulary-pack).
+
+---
+
+## Sending a Vocabulary Pack
+
+This repository takes vocabulary packs (`.wmvocab.json`) by pull request, and every copy of WM Keyboard lists it under **Settings → Addons**, so a pack merged here can be installed by anyone.
+
+1. **Make the pack in the app.** Under **Settings → Tools → Vocabulary → Vocabulary packs**, tap **Import a pack or flashcards** and pick your Anki deck (`.apkg`), Quizlet export or CSV. Choose the language the words are in. Then open the pack's **⋮** menu and tap **Export**, which saves a `.wmvocab.json` in that language. To credit where the words came from, open the file in the web store's [vocabulary builder](https://wmkeyboard.pages.dev/addons/new/?type=vocabulary), fill in **Attribution** and download it again.
+2. **Add the file.** Fork this repository and put the file in `vocabulary/`, named after the language and the pack, such as `vocabulary/es-verbs.wmvocab.json`. The app takes a pack of up to 8 MB and reads its first 5,000 words, so split a bigger deck into several packs.
+3. **List it in [`wmkeyboard-repo.json`](wmkeyboard-repo.json).** One entry per pack. It needs the type `vocabulary`, the `langId` of the words' language (one of [`tools/lang_ids.txt`](tools/lang_ids.txt)), you as `author`, a `license`, and a description that says how many cards the pack has:
+
+   ```json
+   {{
+     "id": "es-verbs",
+     "type": "vocabulary",
+     "name": "Spanish Verbs",
+     "version": "1.0.0",
+     "author": "Your Name",
+     "description": "The 300 most common Spanish verbs, each with its English meaning and an example sentence.",
+     "tags": ["vocabulary", "spanish"],
+     "path": "vocabulary/es-verbs.wmvocab.json",
+     "langId": "es",
+     "license": "CC-BY-4.0"
+   }}
+   ```
+
+   App versions before 0.5.3 (version code 14) can't install a vocabulary pack and leave the entry out of their list, so `minAppVersion` is optional.
+4. **Check it.** Run `python3 tools/build_index.py` to fill in the checksum and size, then `python3 tools/validate.py`. The validator reads the pack the way the app does, prints how many cards it found, and fails on a pack the app would refuse or cut short. The same checks run on your pull request.
+5. **Open the pull request.** Say where the words, definitions and examples came from.
+
+**Licences.** Only send words and definitions you wrote, or ones whose licence lets you share them. For your own writing, pick `CC0-1.0`, `CC-BY-4.0` or `CC-BY-SA-4.0`. Definitions taken from Wiktionary are CC BY-SA, so the pack has to be too, with the credit in `licenseText`. A deck built from a textbook, a course or someone else's shared Anki deck needs its author's permission before it can be published here.
+
 ---
 
 ## Make Your Own Repository
 
 1. Fork this repo (or copy the files).
-2. Replace the payloads. The easiest way to get valid payloads: **export them from the WM Keyboard app** (a theme, a layout, a snippet pack, a sticker pack, an icon pack) and drop the exported files in.
+2. Replace the payloads. The easiest way to get valid payloads: **export them from the WM Keyboard app** (a theme, a layout, a snippet pack, a sticker pack, an icon pack, a vocabulary pack) and drop the exported files in.
 3. Edit `wmkeyboard-repo.json` — one entry per addon. Include `"$schema"` pointing at the schema URL for IDE autocompletion and validation, and set each `path`.
 4. Bump an addon's `version` (semver) whenever you update its file — that's how the app offers updates. Bump `repo.updatedAt` too.
 5. Push to any public `https` host and share the URL.

@@ -6,8 +6,9 @@ Two passes:
 1. The JSON Schema at ``docs/addons/wmkeyboard-repo.schema.json`` (draft 2020-12).
 2. The things a schema cannot express — that every ``path``, ``previews[]``,
    ``licenseFile`` and ``repo.icon`` resolves to a file that is actually here,
-   that ids are unique, that any checksum present is correct, and that each
-   ``localizations[]`` item is one the app will actually keep.
+   that ids are unique, that any checksum present is correct, that each
+   ``localizations[]`` item is one the app will actually keep, and that a
+   vocabulary pack reads as one, with an author and a licence.
 
 ``sha256`` and ``sizeBytes`` are **optional**. A manifest without them is valid
 and installs fine; they are only checked when a publisher chose to provide them.
@@ -101,6 +102,27 @@ def host_problems(manifest: dict, permissions: list) -> list[str]:
 
 # The types whose payload is in one language, and so can carry `localizations`.
 LOCALIZABLE_TYPES = {"dictionary", "emoji_keywords", "vocabulary"}
+
+# Mirrors VocabPackFile and AddonType.Vocabulary: the most the app downloads
+# for a pack, the most it reads once inflated, the words it keeps and the
+# longest headword it keeps.
+VOCAB_MAX_DOWNLOAD = 8 * 1024 * 1024
+VOCAB_MAX_BYTES = 8 * 1024 * 1024
+VOCAB_MAX_WORDS = 5_000
+VOCAB_MAX_LEMMA = 64
+
+# The shapes VocabPackFile reads. A field of the wrong shape doesn't lose one
+# word: the whole file stops reading as a pack, and the app then tries it as a
+# plain term,definition list instead.
+VOCAB_PACK_STRINGS = ("id", "name", "langId", "description", "sourceId", "built")
+VOCAB_WORD_STRINGS = (
+    "respelling", "rhymes", "etymology", "root", "attested", "wikipedia", "mnemonic",
+)
+VOCAB_WORD_STRING_LISTS = (
+    "pos", "synonyms", "antonyms", "hypernyms", "hyponyms", "forms", "hyphenation", "sources",
+)
+VOCAB_SENSE_STRINGS = ("pos", "definition", "example")
+VOCAB_SENSE_STRING_LISTS = ("synonyms", "antonyms", "tags")
 
 # Mirrors AddonRepoCodec: a registered language id, optionally a hyphen and a
 # region (es, es-419, pt-BR). The app drops anything else.
@@ -291,6 +313,10 @@ def check_localizations(
             warnings.append(f"{where}: type {kind} usually ends in {expected} — got {path}")
         if payload is not None:
             check_payload_checksums(where, payload, item, errors, warnings)
+            if kind == "vocabulary":
+                # The language a localized pack installs in is the app's call;
+                # only its words are checked here.
+                check_vocab_pack(where, payload, "", errors, warnings)
 
 
 VARIANT_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
@@ -508,6 +534,162 @@ def check_snippet_pack(ident: str, payload: Path, errors: list[str], warnings: l
             )
 
 
+def vocab_shape_problems(record: dict, strings, string_lists) -> list[str]:
+    """The fields of [record] whose shape VocabPackFile can't read."""
+    out = []
+    for field in strings:
+        value = record.get(field)
+        if value is not None and not isinstance(value, str):
+            out.append(f"{field} must be text")
+    for field in string_lists:
+        value = record.get(field)
+        if value is not None and not (isinstance(value, list) and all(isinstance(v, str) for v in value)):
+            out.append(f"{field} must be a list of text")
+    return out
+
+
+def vocab_word_problems(word: dict) -> list[str]:
+    """What stops one word record from reading, in the app's terms."""
+    if not isinstance(word.get("word"), str):
+        return ["has no \"word\""]
+    out = vocab_shape_problems(word, VOCAB_WORD_STRINGS, VOCAB_WORD_STRING_LISTS)
+    for field in ("ipa", "audio"):
+        value = word.get(field)
+        if value is not None and not (isinstance(value, dict) and all(isinstance(v, str) for v in value.values())):
+            out.append(f"{field} must map an accent to text")
+    for field in ("translations", "family"):
+        value = word.get(field)
+        if value is not None and not isinstance(value, dict):
+            out.append(f"{field} must be an object")
+    origin = word.get("origin")
+    if origin is not None and not (isinstance(origin, list) and all(isinstance(o, dict) for o in origin)):
+        out.append("origin must be a list of objects")
+    senses = word.get("senses")
+    if senses is not None:
+        if not isinstance(senses, list) or not all(isinstance(s, dict) for s in senses):
+            out.append("senses must be a list of objects")
+        else:
+            for sense in senses:
+                out.extend(f"sense {p}" for p in vocab_shape_problems(sense, VOCAB_SENSE_STRINGS, VOCAB_SENSE_STRING_LISTS))
+    triggers = word.get("triggers")
+    if triggers is not None and not (
+        isinstance(triggers, list) and all(isinstance(t, dict) and isinstance(t.get("w"), str) for t in triggers)
+    ):
+        out.append("triggers must be a list of objects, each with a \"w\"")
+    return out
+
+
+def check_vocab_pack(ident: str, payload: Path, lang_id: str, errors: list[str], warnings: list[str]) -> None:
+    """Read a .wmvocab.json (plain or gzipped) the way VocabPackFile does.
+
+    The app is forgiving with a pack: a word it can't key on is skipped, a
+    repeated one is dropped, and anything past 5,000 words is never read. A
+    publisher would rather hear about all three here than ship a pack with
+    fewer cards than its description promises. A file that doesn't read as a
+    pack at all is worse: the importer then tries it as a term,definition
+    list, and installs whatever that makes of the JSON.
+    """
+    import gzip
+    import io
+
+    size = payload.stat().st_size
+    if size > VOCAB_MAX_DOWNLOAD:
+        errors.append(f"{ident}: {size} bytes; the app downloads at most {VOCAB_MAX_DOWNLOAD} for a vocabulary pack")
+        return
+    raw = payload.read_bytes()
+    if raw[:2] == b"\x1f\x8b":
+        try:
+            with gzip.GzipFile(fileobj=io.BytesIO(raw)) as inflating:
+                raw = inflating.read(VOCAB_MAX_BYTES + 1)
+        except (OSError, EOFError) as error:
+            errors.append(f"{ident}: broken gzip — {error}")
+            return
+    if len(raw) > VOCAB_MAX_BYTES:
+        errors.append(f"{ident}: over {VOCAB_MAX_BYTES} bytes once inflated, which the app refuses to read")
+        return
+    try:
+        document = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as error:
+        errors.append(f"{ident}: not a JSON vocabulary pack — {error}")
+        return
+    if not isinstance(document, dict) or document.get("format") != "wmkeyboard-vocab":
+        errors.append(f"{ident}: format must be \"wmkeyboard-vocab\" (export the pack from the app, or use the web store's vocabulary builder)")
+        return
+
+    problems = []
+    for field in ("version", "appVersion"):
+        if field in document and not isinstance(document[field], int):
+            problems.append(f"{field} must be a whole number")
+    pack = document.get("pack", {})
+    if not isinstance(pack, dict):
+        problems.append("pack must be an object")
+        pack = {}
+    problems.extend(f"pack.{p}" for p in vocab_shape_problems(pack, VOCAB_PACK_STRINGS, ()))
+    words = document.get("words", [])
+    if not isinstance(words, list) or not all(isinstance(w, dict) for w in words):
+        problems.append("words must be a list of objects")
+        words = []
+    for index, word in enumerate(words):
+        for problem in vocab_word_problems(word):
+            label = word.get("word") if isinstance(word.get("word"), str) else f"#{index + 1}"
+            problems.append(f"word {label!r} {problem}")
+    if problems:
+        shown = "; ".join(problems[:5]) + (f"; …and {len(problems) - 5} more" if len(problems) > 5 else "")
+        errors.append(f"{ident}: the app can't read this as a vocabulary pack — {shown}")
+        return
+
+    # VocabPackFile.normalizeLemma: trimmed, lowercased, single-spaced, at most 64.
+    seen: set[str] = set()
+    unusable = repeated = undefined = 0
+    for word in words:
+        lemma = " ".join(word["word"].split()).lower()
+        if not lemma or len(lemma) > VOCAB_MAX_LEMMA:
+            unusable += 1
+            continue
+        if lemma in seen:
+            repeated += 1
+            continue
+        seen.add(lemma)
+        if not any(isinstance(s, dict) and (s.get("definition") or "").strip() for s in word.get("senses") or []):
+            undefined += 1
+
+    if not seen:
+        errors.append(f"{ident}: no words — the app refuses an empty pack")
+        return
+    if len(seen) > VOCAB_MAX_WORDS:
+        errors.append(
+            f"{ident}: {len(seen)} words; the app keeps the first {VOCAB_MAX_WORDS} and never "
+            f"reads the rest, so split it into packs"
+        )
+    if unusable:
+        warnings.append(f"{ident}: {unusable} word(s) blank or over {VOCAB_MAX_LEMMA} characters, which the app skips")
+    if repeated:
+        warnings.append(f"{ident}: {repeated} word(s) repeat an earlier one (case and spacing ignored); the app keeps the first")
+    if undefined:
+        warnings.append(f"{ident}: {undefined} word(s) have no definition, so their card shows the word alone")
+    stated = pack.get("langId")
+    if lang_id and stated and stated != lang_id:
+        warnings.append(f"{ident}: the file says langId {stated!r}; the app installs it as the entry's {lang_id!r}")
+    print(f"note: {ident}: {min(len(seen), VOCAB_MAX_WORDS)} cards")
+
+
+def check_vocab_entry(ident: str, entry: dict, lang_ids: set[str], errors: list[str]) -> None:
+    """What a vocabulary entry needs before it is published here, beyond the schema."""
+    lang_id = entry.get("langId")
+    if lang_id and lang_id not in lang_ids:
+        errors.append(
+            f"{ident}: langId {lang_id!r} is not a language the app registers "
+            f"(tools/lang_ids.txt), so it refuses the install"
+        )
+    if not entry.get("author"):
+        errors.append(f"{ident}: a vocabulary pack must name its author")
+    if not any(entry.get(k) for k in ("license", "licenseText", "licenseFile")):
+        errors.append(
+            f"{ident}: a vocabulary pack must state a licence — definitions are "
+            f"somebody's writing, and the licence is what lets the app pass them on"
+        )
+
+
 def check_emoji_font(ident: str, payload: Path, errors: list[str], warnings: list[str]) -> None:
     """Check GSUB ZWJ ligature coverage in emoji fonts if fontTools is installed."""
     try:
@@ -597,6 +779,8 @@ def main() -> int:
                 check_emoji_font(ident, payload, errors, warnings)
             elif kind == "plugin":
                 check_plugin(ident, payload, errors, warnings)
+            elif kind == "vocabulary":
+                check_vocab_pack(ident, payload, entry.get("langId", ""), errors, warnings)
 
             # For code, the checksum is the install gate rather than a badge:
             # the app refuses a plugin that has none, so publishing one without
@@ -615,7 +799,9 @@ def main() -> int:
             check_asset(f"{ident}.licenseFile", licence_file, errors, warnings)
 
         if kind in ("dictionary", "vocabulary") and not entry.get("langId"):
-            errors.append(f"{ident}: dictionaries must declare a langId")
+            errors.append(f"{ident}: a {kind} must declare a langId")
+        if kind == "vocabulary":
+            check_vocab_entry(ident, entry, lang_ids, errors)
 
         check_localizations(ident, entry, lang_ids, errors, warnings)
         check_variants(ident, entry, errors, warnings)
