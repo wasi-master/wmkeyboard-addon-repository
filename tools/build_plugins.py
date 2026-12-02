@@ -23,6 +23,7 @@ import sys
 import zipfile
 from pathlib import Path
 
+from plugin_converters import converter_problems
 from plugin_icons import tool_problems
 from plugin_previews import preview_problems
 
@@ -128,6 +129,7 @@ def build(source: Path) -> tuple[bytes, list[str]]:
         f"{source.name}: {p}"
         for p in preview_problems(manifest, lambda rel: (source / rel).read_bytes() if (source / rel).is_file() else None)
     )
+    problems.extend(f"{source.name}: {p}" for p in converter_problems(manifest))
     icon_errors, icon_warnings = tool_problems(
         manifest, lambda rel: (source / rel).read_bytes() if (source / rel).is_file() else None,
     )

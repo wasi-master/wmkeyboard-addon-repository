@@ -1,0 +1,29 @@
+{
+  "format": "wmkeyboard-plugin",
+  "id": "com.wasimaster.markdownhtml",
+  "name": "Markdown to HTML",
+  "pluginVersion": "1.0.0",
+  "author": "Wasi Master",
+  "description": "Turns a Markdown file into a web page from the keyboard's file manager. Select a .md file, open ⋮ → Convert… and pick HTML. It handles headings, lists and task lists, quotes, code blocks, tables, links, pictures, bold, italic and strikethrough, with a light or dark style that follows the reader's setting, or plain HTML to paste elsewhere. HTML written inside the Markdown is shown as text unless you choose to keep it, and footnotes and reference-style links are not converted. It reads files of 32 KB or less.",
+  "apiVersion": 5,
+  "language": "python",
+  "entry": "main.py",
+  "panel": false,
+  "tool": {"icon": "code", "color": "#455A64"},
+  "providers": [
+    {
+      "tool": "convert", "id": "html", "name": "HTML",
+      "extensions": ["md", "markdown", "mdown", "mkd"],
+      "mimes": ["text/markdown", "text/x-markdown"],
+      "to": "html",
+      "options": [
+        {"key": "page", "type": "switch", "label": "A whole page",
+         "summary": "Off gives only the body, to paste into another page", "default": "true"},
+        {"key": "style", "type": "switch", "label": "Simple styling",
+         "summary": "Readable widths and fonts, light or dark", "default": "true"},
+        {"key": "html", "type": "switch", "label": "Keep HTML written in the file",
+         "summary": "As in many READMEs. Scripts in it would run when the page opens", "default": "false"}
+      ]
+    }
+  ]
+}

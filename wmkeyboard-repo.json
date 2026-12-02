@@ -9,7 +9,7 @@
     "author": "Wasi Master",
     "homepage": "https://github.com/wasi-master/wmkeyboard-addon-repository",
     "icon": "icon.png",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-12-02"
   },
   "addons": [
     {
@@ -2747,6 +2747,118 @@
         ".gitattributes",
         "CODEOWNERS"
       ]
+    },
+    {
+      "id": "pictures-to-pdf",
+      "type": "plugin",
+      "name": "Pictures to PDF",
+      "version": "1.0.0",
+      "author": "Wasi Master",
+      "description": "Turns pictures into one PDF in the file manager: select photos or scans, open ⋮ → Convert… and pick PDF. Each picture becomes a page, in the order you selected them, on A4 or Letter paper or on pages the shape of each picture, with or without a white margin.",
+      "tags": [
+        "pdf",
+        "pictures",
+        "photos",
+        "scans",
+        "converter",
+        "plugin"
+      ],
+      "path": "plugins/pictures-to-pdf.wmplugin",
+      "sha256": "a3d90180d7638c263405670b564de6c2e74f310c019988adb8e3becaa439aee2",
+      "sizeBytes": 1473,
+      "minAppVersion": 48,
+      "license": "MIT",
+      "licenseFile": "plugins/LICENSE.txt"
+    },
+    {
+      "id": "smaller-photos",
+      "type": "plugin",
+      "name": "Make Photos Smaller",
+      "version": "1.0.0",
+      "author": "Wasi Master",
+      "description": "Makes photos smaller to send or upload: select pictures in the file manager, open ⋮ → Convert… and pick Smaller photo. Each is scaled to the longest side you choose and saved again as JPEG or WebP at the quality you choose, beside the original.",
+      "tags": [
+        "photos",
+        "compress",
+        "resize",
+        "jpeg",
+        "webp",
+        "converter",
+        "plugin"
+      ],
+      "path": "plugins/smaller-photos.wmplugin",
+      "sha256": "812fd65e4380897fa07faadfee3033b2d8f4c03149203601e99eebf15f72532c",
+      "sizeBytes": 1614,
+      "minAppVersion": 48,
+      "license": "MIT",
+      "licenseFile": "plugins/LICENSE.txt"
+    },
+    {
+      "id": "picture-format",
+      "type": "plugin",
+      "name": "Change Picture Format",
+      "version": "1.0.0",
+      "author": "Wasi Master",
+      "description": "Saves pictures as JPEG, PNG or WebP from the file manager, such as iPhone HEIC photos as JPEG for apps that can't open them. Each picture is saved beside the original with the new extension; see-through parts turn white in a JPEG.",
+      "tags": [
+        "heic",
+        "jpeg",
+        "png",
+        "webp",
+        "pictures",
+        "converter",
+        "plugin"
+      ],
+      "path": "plugins/picture-format.wmplugin",
+      "sha256": "e80124142ec093e6f94756440e53dea4ac6f55e89eb9570af12d05cd75b248eb",
+      "sizeBytes": 1434,
+      "minAppVersion": 48,
+      "license": "MIT",
+      "licenseFile": "plugins/LICENSE.txt"
+    },
+    {
+      "id": "csv-and-json",
+      "type": "plugin",
+      "name": "CSV and JSON",
+      "version": "1.0.0",
+      "author": "Wasi Master",
+      "description": "Converts small data files in the file manager: a CSV or TSV table to JSON, a JSON list of records or JSON Lines to CSV, and JSON to pretty or minified JSON. It reads files of 32 KB or less and makes results of about 70 KB at most, with up to 10,000 rows.",
+      "tags": [
+        "csv",
+        "json",
+        "tsv",
+        "data",
+        "converter",
+        "plugin"
+      ],
+      "path": "plugins/csv-and-json.wmplugin",
+      "sha256": "5b1e010c9377183ac78a3b8e8225929147bb99bf34d897c6441972e53f142f07",
+      "sizeBytes": 6650,
+      "minAppVersion": 48,
+      "license": "MIT",
+      "licenseFile": "plugins/LICENSE.txt"
+    },
+    {
+      "id": "markdown-to-html",
+      "type": "plugin",
+      "name": "Markdown to HTML",
+      "version": "1.0.0",
+      "author": "Wasi Master",
+      "description": "Turns a Markdown file into a web page from the file manager: headings, lists and task lists, quotes, code blocks, tables, links, pictures, bold, italic and strikethrough, with a light or dark style, or plain HTML to paste elsewhere. Reads files of 32 KB or less; footnotes and reference-style links are not converted.",
+      "tags": [
+        "markdown",
+        "html",
+        "readme",
+        "notes",
+        "converter",
+        "plugin"
+      ],
+      "path": "plugins/markdown-to-html.wmplugin",
+      "sha256": "ab4aeb979cdbf594ff27ba241b792f4bc15457569ec0aabdaf36f203922a5a70",
+      "sizeBytes": 7864,
+      "minAppVersion": 48,
+      "license": "MIT",
+      "licenseFile": "plugins/LICENSE.txt"
     }
   ]
 }

@@ -1,0 +1,41 @@
+{
+  "format": "wmkeyboard-plugin",
+  "id": "com.wasimaster.pictureformat",
+  "name": "Change Picture Format",
+  "pluginVersion": "1.0.0",
+  "author": "Wasi Master",
+  "description": "Saves pictures as JPEG, PNG or WebP from the keyboard's file manager, such as iPhone HEIC photos as JPEG for apps that can't open them. Select pictures, open ⋮ → Convert… and pick the format; each picture is saved beside the original with the new extension. JPEG has no transparency, so see-through parts turn white. Pictures larger than 4096 pixels on a side are scaled down to that, and location and other details stored in the photo are not copied. HEIC and AVIF work where your phone can open them.",
+  "apiVersion": 5,
+  "language": "python",
+  "entry": "main.py",
+  "panel": false,
+  "tool": {"icon": "swap_horiz", "color": "#5C6BC0"},
+  "providers": [
+    {
+      "tool": "convert", "id": "jpeg", "name": "JPEG",
+      "extensions": ["png", "webp", "heic", "heif", "avif", "bmp", "gif"],
+      "mimes": ["image/png", "image/webp", "image/heic", "image/heif", "image/avif", "image/bmp", "image/x-ms-bmp", "image/gif"],
+      "to": "jpg",
+      "options": [
+        {"key": "quality", "type": "choice", "label": "Quality", "summary": "Lower makes a smaller file",
+         "options": ["70", "80", "90", "100"], "default": "90"}
+      ]
+    },
+    {
+      "tool": "convert", "id": "png", "name": "PNG",
+      "extensions": ["jpg", "jpeg", "webp", "heic", "heif", "avif", "bmp", "gif"],
+      "mimes": ["image/jpeg", "image/webp", "image/heic", "image/heif", "image/avif", "image/bmp", "image/x-ms-bmp", "image/gif"],
+      "to": "png"
+    },
+    {
+      "tool": "convert", "id": "webp", "name": "WebP",
+      "extensions": ["jpg", "jpeg", "png", "heic", "heif", "avif", "bmp", "gif"],
+      "mimes": ["image/jpeg", "image/png", "image/heic", "image/heif", "image/avif", "image/bmp", "image/x-ms-bmp", "image/gif"],
+      "to": "webp",
+      "options": [
+        {"key": "quality", "type": "choice", "label": "Quality", "summary": "Lower makes a smaller file",
+         "options": ["70", "80", "90", "100"], "default": "90"}
+      ]
+    }
+  ]
+}

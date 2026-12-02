@@ -25,6 +25,8 @@ import sys
 import zipfile
 from pathlib import Path
 
+from plugin_converters import MIN_APP_VERSION as CONVERTER_APP_VERSION
+from plugin_converters import converter_problems, has_converters
 from plugin_icons import tool_problems
 from plugin_previews import preview_problems
 
@@ -137,11 +139,12 @@ def known_lang_ids() -> set[str]:
     return {line.strip() for line in lines if line.strip() and not line.startswith("#")}
 
 
-def check_plugin(ident, payload, errors, warnings):
+def check_plugin(ident, payload, errors, warnings, min_app_version=None):
     """Reads a .wmplugin's manifest and checks what the app will check.
 
     Catching this here means a broken plugin fails in CI rather than silently
     refusing to install on someone's phone with a message they can't act on.
+    [min_app_version] is the entry's, for the floor some features need.
     """
     try:
         with zipfile.ZipFile(payload) as archive:
@@ -209,6 +212,11 @@ def check_plugin(ident, payload, errors, warnings):
             errors.append(f"{ident}: permission {permission!r} needs apiVersion 5")
     errors.extend(f"{ident}: {problem}" for problem in host_problems(manifest, permissions))
     errors.extend(f"{ident}: {problem}" for problem in preview_problems(manifest, lambda name: archived.get(name)))
+    errors.extend(f"{ident}: {problem}" for problem in converter_problems(manifest))
+    # An app that does not know converters refuses the whole plugin, so it
+    # must not be offered one.
+    if has_converters(manifest) and not (isinstance(min_app_version, int) and min_app_version >= CONVERTER_APP_VERSION):
+        errors.append(f"{ident}: a plugin with file converters needs \"minAppVersion\": {CONVERTER_APP_VERSION} or later")
     icon_errors, icon_warnings = tool_problems(manifest, lambda name: archived.get(name))
     errors.extend(f"{ident}: {problem}" for problem in icon_errors)
     warnings.extend(f"{ident}: {problem}" for problem in icon_warnings)
@@ -778,7 +786,7 @@ def main() -> int:
             elif kind == "emoji_font":
                 check_emoji_font(ident, payload, errors, warnings)
             elif kind == "plugin":
-                check_plugin(ident, payload, errors, warnings)
+                check_plugin(ident, payload, errors, warnings, entry.get("minAppVersion"))
             elif kind == "vocabulary":
                 check_vocab_pack(ident, payload, entry.get("langId", ""), errors, warnings)
 

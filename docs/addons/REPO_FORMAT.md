@@ -326,6 +326,12 @@ the developer guide and the full security model.
 by app version 43 and later, which no longer runs Lua, so give a Python plugin
 `minAppVersion: 43` in the repository entry.
 
+A plugin with a file converter (a provider with `"tool": "convert"`, offered
+under **Convert…** in the Files tool) is refused whole by apps before version
+code 48, which do not know that tool, so its entry needs `"minAppVersion": 48`.
+`tools/validate.py` checks for it, and `tools/plugin_converters.py` holds the
+rules the app applies to converters.
+
 Three things differ from every other type, all because the payload is code:
 
 - **`sha256` is required.** The app refuses to install a plugin it cannot

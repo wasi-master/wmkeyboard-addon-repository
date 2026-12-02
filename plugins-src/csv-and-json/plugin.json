@@ -1,0 +1,53 @@
+{
+  "format": "wmkeyboard-plugin",
+  "id": "com.wasimaster.csvjson",
+  "name": "CSV and JSON",
+  "pluginVersion": "1.0.0",
+  "author": "Wasi Master",
+  "description": "Converts small data files in the keyboard's file manager: a CSV or TSV table to JSON, a JSON list of records or JSON Lines to CSV, and JSON to pretty or minified JSON. Select a file, open ⋮ → Convert… and pick the result. It reads files of 32 KB or less, and a result can be about 70 KB at most; bigger files are refused with a message. A table can have up to 10,000 rows. In a CSV, lists inside a record are written as JSON text in their cell. Numbers in a CSV stay text unless you choose to read them.",
+  "apiVersion": 5,
+  "language": "python",
+  "entry": "main.py",
+  "panel": false,
+  "tool": {"icon": "data_object", "color": "#F9A825"},
+  "providers": [
+    {
+      "tool": "convert", "id": "csv_json", "name": "JSON",
+      "extensions": ["csv", "tsv", "tab", "psv"],
+      "mimes": ["text/csv", "text/comma-separated-values", "text/tab-separated-values"],
+      "to": "json",
+      "options": [
+        {"key": "header", "type": "switch", "label": "First row holds the column names", "default": "true"},
+        {"key": "types", "type": "switch", "label": "Read numbers, true and false",
+         "summary": "Off keeps every cell as text. On, an empty cell becomes null", "default": "false"},
+        {"key": "layout", "type": "choice", "label": "Layout", "options": ["Indented", "One record per line"], "default": "Indented"}
+      ]
+    },
+    {
+      "tool": "convert", "id": "json_csv", "name": "CSV",
+      "extensions": ["json", "jsonl", "ndjson"],
+      "mimes": ["application/json", "application/x-ndjson"],
+      "to": "csv",
+      "options": [
+        {"key": "delimiter", "type": "choice", "label": "Separator",
+         "summary": "Semicolons suit Excel where a comma is the decimal mark", "options": ["Comma", "Semicolon"], "default": "Comma"},
+        {"key": "nested", "type": "switch", "label": "Nested objects as their own columns",
+         "summary": "Such as address.city", "default": "true"},
+        {"key": "excel", "type": "switch", "label": "Mark it as UTF-8 for Excel",
+         "summary": "So Excel shows letters outside English correctly", "default": "false"}
+      ]
+    },
+    {
+      "tool": "convert", "id": "pretty", "name": "Pretty JSON",
+      "extensions": ["json"], "mimes": ["application/json"], "to": "json",
+      "options": [
+        {"key": "indent", "type": "choice", "label": "Indent", "options": ["2 spaces", "4 spaces", "Tab"], "default": "2 spaces"},
+        {"key": "sort", "type": "switch", "label": "Sort keys", "default": "false"}
+      ]
+    },
+    {
+      "tool": "convert", "id": "minify", "name": "Minified JSON",
+      "extensions": ["json"], "mimes": ["application/json"], "to": "json"
+    }
+  ]
+}

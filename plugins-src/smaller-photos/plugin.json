@@ -1,0 +1,29 @@
+{
+  "format": "wmkeyboard-plugin",
+  "id": "com.wasimaster.smallerphotos",
+  "name": "Make Photos Smaller",
+  "pluginVersion": "1.0.0",
+  "author": "Wasi Master",
+  "description": "Makes photos smaller to send or upload, from the keyboard's file manager. Select pictures, open ⋮ → Convert… and pick Smaller photo: each is scaled down to the longest side you choose and saved again as JPEG or WebP at the quality you choose, beside the original as IMG_2041-small.jpg. The original stays as it was. Location and other details stored in the photo are not copied. A picture that is already small can come out larger.",
+  "apiVersion": 5,
+  "language": "python",
+  "entry": "main.py",
+  "panel": false,
+  "tool": {"icon": "photo_size_select_small", "color": "#00897B"},
+  "providers": [
+    {
+      "tool": "convert", "id": "smaller", "name": "Smaller photo",
+      "extensions": ["jpg", "jpeg", "png", "webp", "heic", "heif", "avif", "bmp"],
+      "mimes": ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif", "image/avif", "image/bmp", "image/x-ms-bmp"],
+      "to": "jpg",
+      "options": [
+        {"key": "size", "type": "choice", "label": "Longest side, in pixels",
+         "options": ["1280", "1600", "2048", "3000", "Original"], "default": "1600"},
+        {"key": "quality", "type": "choice", "label": "Quality", "summary": "Lower makes a smaller file; 80 suits most photos",
+         "options": ["50", "65", "80", "90"], "default": "80"},
+        {"key": "format", "type": "choice", "label": "Save as", "summary": "WebP is smaller, but some older apps can't open it",
+         "options": ["JPEG", "WebP"], "default": "JPEG"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "format": "wmkeyboard-plugin",
+  "id": "com.wasimaster.picturestopdf",
+  "name": "Pictures to PDF",
+  "pluginVersion": "1.0.0",
+  "author": "Wasi Master",
+  "description": "Turns pictures into one PDF from the keyboard's file manager. Select photos or scans, open ⋮ → Convert… and pick PDF: each picture becomes a page, in the order you selected them, on A4 or Letter paper or on pages the shape of each picture, with or without a white margin. JPEG, PNG, WebP, HEIC, AVIF, BMP and GIF, as far as your phone can open them.",
+  "apiVersion": 5,
+  "language": "python",
+  "entry": "main.py",
+  "panel": false,
+  "tool": {"icon": "picture_as_pdf", "color": "#E53935"},
+  "providers": [
+    {
+      "tool": "convert", "id": "pdf", "name": "PDF",
+      "extensions": ["jpg", "jpeg", "png", "webp", "heic", "heif", "avif", "bmp", "gif"],
+      "mimes": ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif", "image/avif", "image/bmp", "image/x-ms-bmp", "image/gif"],
+      "to": "pdf",
+      "multiple": true,
+      "options": [
+        {"key": "page", "type": "choice", "label": "Page size", "summary": "Wide pictures get a page turned on its side",
+         "options": ["A4", "Letter", "Fit each picture"], "default": "A4"},
+        {"key": "margin", "type": "choice", "label": "White margin",
+         "options": ["None", "Thin", "Normal", "Wide"], "default": "Thin"}
+      ]
+    }
+  ]
+}
