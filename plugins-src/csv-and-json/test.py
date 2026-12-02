@@ -90,13 +90,15 @@ def test_csv_refusals():
     assert "not a text file" in refused(main.csv_to_json, file("bin.csv", data="AAE="))
 
 
-def test_text_in_other_scripts_goes_back_as_bytes_when_smaller():
-    # 500 rows of Bengali, just under 32 KB: escaped as \\uXXXX the JSON is too long
-    # for the answer, as UTF-8 it fits.
+def test_text_in_other_scripts_fits_the_answer():
+    # 500 rows of Bengali, just under 32 KB. The keyboard's Python writes
+    # these letters as they are, so the JSON fits as text there; CPython
+    # escapes each as \\uXXXX, which is too long, so it goes back as UTF-8
+    # bytes. Either way the rows arrive whole and the answer fits.
     row = "নাম,শহর\n" + "আশা রহমান,ঢাকা বাংলাদেশ\n" * 500
     assert len(row.encode("utf-8")) <= 32768
     reply = main.csv_to_json(file("bn.csv", row, header=True))
-    assert "data" in reply, list(reply)
+    assert "text" in reply or "data" in reply, list(reply)
     rows = json.loads(out(reply))
     assert len(rows) == 500 and rows[0] == {"নাম": "আশা রহমান", "শহর": "ঢাকা বাংলাদেশ"}
 
