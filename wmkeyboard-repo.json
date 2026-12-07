@@ -9,7 +9,7 @@
     "author": "Wasi Master",
     "homepage": "https://github.com/wasi-master/wmkeyboard-addon-repository",
     "icon": "icon.png",
-    "updatedAt": "2026-12-02"
+    "updatedAt": "2026-12-07"
   },
   "addons": [
     {
@@ -1344,7 +1344,7 @@
       "id": "blobmoji",
       "type": "emoji_font",
       "name": "Blobmoji",
-      "version": "18.0.0",
+      "version": "18.0.1",
       "author": "Google LLC, C1710, David Berdik, and contributors",
       "description": "Google's classic blob emojis updated for modern Unicode standard. Based on Noto Emoji and C1710's Blobmoji.",
       "tags": [
@@ -1355,8 +1355,8 @@
         "google"
       ],
       "path": "fonts/blobmoji.ttf",
-      "sha256": "04989fc0d6453c2615de88afb5f088936440c8b4fb8f6ef1e2a1a6843b58044b",
-      "sizeBytes": 9744636,
+      "sha256": "ff65908d7b8e6833ab85c8f083bdc373e16d110af8ae6745b89eccbd05ca0010",
+      "sizeBytes": 9744760,
       "previews": [
         "previews/blobmoji.jpg"
       ],
