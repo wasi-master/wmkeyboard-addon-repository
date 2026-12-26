@@ -9,7 +9,7 @@
     "author": "Wasi Master",
     "homepage": "https://github.com/wasi-master/wmkeyboard-addon-repository",
     "icon": "icon.png",
-    "updatedAt": "2026-12-07"
+    "updatedAt": "2026-12-26"
   },
   "addons": [
     {
@@ -2158,6 +2158,24 @@
       "langId": "en",
       "license": "CC-BY-SA-3.0",
       "licenseText": "Definitions, pronunciations, examples and quotations are Wiktionary's (CC BY-SA 3.0, via kaikki.org), with WordNet 3.0 filling gaps. The word list names the study guide it was compiled from; only the words themselves are taken."
+    },
+    {
+      "id": "es-chess",
+      "type": "vocabulary",
+      "name": "Spanish Chess",
+      "version": "1.0.0",
+      "author": "Ariel from CopySprig",
+      "description": "32 Spanish chess terms with English definitions and Spanish examples. Learn why Re2 moves a king in one book and a rook in another.",
+      "tags": [
+        "vocabulary",
+        "spanish",
+        "chess"
+      ],
+      "path": "vocabulary/es-chess.wmvocab.json",
+      "sha256": "1e535ba173a0fe3e8b15e3faa2ca96e1a745f581e564281d8359ce96a60bd64e",
+      "sizeBytes": 20079,
+      "langId": "es",
+      "license": "CC-BY-4.0"
     },
     {
       "id": "math-mode",

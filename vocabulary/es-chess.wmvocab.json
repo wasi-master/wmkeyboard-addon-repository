@@ -1,0 +1,647 @@
+{
+    "format": "wmkeyboard-vocab",
+    "version": 1,
+    "pack": {
+        "id": "es-chess",
+        "name": "Spanish Chess | Ajedrez en español",
+        "langId": "es",
+        "description": "32 Spanish chess terms with English definitions and Spanish examples. Try reading Re2 in both languages.",
+        "userCreated": true,
+        "attribution": [
+            {
+                "name": "Ariel from CopySprig",
+                "license": "CC-BY-4.0",
+                "url": "https://copysprig.com/es/simbolos-de-corona/#re2"
+            }
+        ]
+    },
+    "words": [
+        {
+            "word": "rey",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "king, written R in Spanish",
+                    "example": "El rey va de f3 a e2. En español se anota Re2 y en inglés, Ke2.",
+                    "tags": [
+                        "masculine"
+                    ]
+                }
+            ],
+            "forms": [
+                "reyes"
+            ],
+            "mnemonic": "Which piece moves in Re2? Check the language of the book first."
+        },
+        {
+            "word": "torre",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "rook, written T in Spanish",
+                    "example": "La torre va de c2 a e2. En español se anota Te2 y en inglés, Re2.",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "torres"
+            ],
+            "mnemonic": "Think of the tower on a castle. In Spanish, a tower is a torre."
+        },
+        {
+            "word": "peón",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "pawn, written without a piece letter",
+                    "example": "La partida empieza con e4. El peón blanco sale de e2.",
+                    "tags": [
+                        "masculine"
+                    ]
+                }
+            ],
+            "forms": [
+                "peones"
+            ],
+            "mnemonic": "The lowercase letter in e4 is a file, not a piece."
+        },
+        {
+            "word": "caballo",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "knight, written C in Spanish",
+                    "example": "Después de 1. e4 e5, el caballo de g1 salta a f3 con 2. Cf3.",
+                    "tags": [
+                        "masculine"
+                    ]
+                }
+            ],
+            "forms": [
+                "caballos"
+            ],
+            "mnemonic": "Spanish Cf3 = English Nf3."
+        },
+        {
+            "word": "alfil",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "bishop, written A in Spanish",
+                    "example": "Tras 1. e4 e5 2. Cf3 Cc6, el alfil sale de f1 con 3. Ab5.",
+                    "tags": [
+                        "masculine"
+                    ]
+                }
+            ],
+            "forms": [
+                "alfiles"
+            ],
+            "mnemonic": "Spanish Ab5 = English Bb5."
+        },
+        {
+            "word": "dama",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "queen, written D in Spanish",
+                    "example": "Con 1. e4 d5 2. exd5 Dxd5, la dama negra recupera el peón.",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "damas"
+            ],
+            "mnemonic": "Spanish Dxd5 = English Qxd5. The x marks a capture."
+        },
+        {
+            "word": "tablero",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "chessboard, the grid of 64 squares",
+                    "example": "Coloca el tablero de modo que la esquina más cercana a tu mano derecha sea blanca.",
+                    "tags": [
+                        "masculine"
+                    ]
+                }
+            ],
+            "forms": [
+                "tableros"
+            ]
+        },
+        {
+            "word": "casilla",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "square, one place on the board",
+                    "example": "La casilla e2 está justo delante del rey blanco al empezar la partida.",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "casillas"
+            ],
+            "mnemonic": "Read the letter first and the number second."
+        },
+        {
+            "word": "fila",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "rank, a row numbered from 1 to 8",
+                    "example": "En la posición inicial, los ocho peones blancos ocupan la segunda fila.",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "filas"
+            ],
+            "mnemonic": "In c2 and e2 the number stays the same."
+        },
+        {
+            "word": "columna",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "file, a line of squares labeled a to h",
+                    "example": "La torre sube de c2 a c6 sin salir de la columna c.",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "columnas"
+            ],
+            "mnemonic": "In c2 and c6 the letter stays the same."
+        },
+        {
+            "word": "diagonal",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "line of squares that meet corner to corner",
+                    "example": "Desde a1 se llega a h8 por la misma diagonal.",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "diagonales"
+            ],
+            "mnemonic": "Both coordinates change by the same amount."
+        },
+        {
+            "word": "centro",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "center, the four middle squares",
+                    "example": "El centro del tablero lo forman d4, e4, d5 y e5.",
+                    "tags": [
+                        "masculine"
+                    ]
+                }
+            ]
+        },
+        {
+            "word": "blancas",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "White, the side that moves first",
+                    "example": "Juegan las blancas. ¿Qué pieza puede ir de f3 a e2?",
+                    "tags": [
+                        "feminine",
+                        "plural"
+                    ]
+                }
+            ],
+            "mnemonic": "The side is plural in Spanish. Say «las blancas juegan»."
+        },
+        {
+            "word": "negras",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "Black, the side that moves second",
+                    "example": "Las negras responden a 1. e4 con 1... c5.",
+                    "tags": [
+                        "feminine",
+                        "plural"
+                    ]
+                }
+            ],
+            "mnemonic": "Three dots after the move number introduce Black's move."
+        },
+        {
+            "word": "turno",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "turn, the chance to make the next move",
+                    "example": "Acabas de mover la torre. Ahora es mi turno.",
+                    "tags": [
+                        "masculine"
+                    ]
+                }
+            ],
+            "forms": [
+                "turnos"
+            ]
+        },
+        {
+            "word": "jugada",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "move, a single play by one side",
+                    "example": "El rey blanco está en f3, la torre blanca en c2 y el rey negro en g7. ¿Qué dos jugadas terminan en e2?",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "jugadas"
+            ],
+            "mnemonic": "Both pieces can get there. Spanish Re2 moves the king and Te2 moves the rook."
+        },
+        {
+            "word": "partida",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "game, from the first move to the result",
+                    "example": "¿Jugamos otra partida con los colores cambiados?",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "partidas"
+            ],
+            "mnemonic": "One game of chess is «una partida de ajedrez»."
+        },
+        {
+            "word": "planilla",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "scoresheet for recording the moves",
+                    "example": "En la planilla falta la última jugada de las negras.",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "planillas"
+            ]
+        },
+        {
+            "word": "anotar",
+            "pos": [
+                "verb"
+            ],
+            "senses": [
+                {
+                    "pos": "verb",
+                    "definition": "to write down a move or result",
+                    "example": "Para anotar un jaque, añade el signo + al final de la jugada."
+                }
+            ],
+            "forms": [
+                "anoto",
+                "anotas",
+                "anota",
+                "anotamos",
+                "anotáis",
+                "anotan"
+            ]
+        },
+        {
+            "word": "captura",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "capture, taking an opposing piece",
+                    "example": "En exd5, la x indica una captura y la e señala la columna de origen del peón.",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "capturas"
+            ],
+            "mnemonic": "Read exd5 as «e por d5»."
+        },
+        {
+            "word": "enroque",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "castling, a move involving the king and a rook",
+                    "example": "En el enroque corto de las blancas, el rey va a g1 y la torre a f1.",
+                    "tags": [
+                        "masculine"
+                    ]
+                }
+            ],
+            "forms": [
+                "enroques"
+            ],
+            "mnemonic": "Short castling is 0-0. Long castling is 0-0-0."
+        },
+        {
+            "word": "promoción",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "promotion, replacing a pawn on the last rank with a queen, rook, bishop or knight",
+                    "example": "Con la promoción del peón de a7 en a8, las blancas consiguen una segunda dama.",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "promociones"
+            ]
+        },
+        {
+            "word": "captura al paso",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "en passant, an immediate pawn capture as if the opposing pawn had advanced one square instead of two",
+                    "example": "El peón negro acaba de ir de d7 a d5. El peón blanco de e5 puede hacer una captura al paso en d6.",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "capturas al paso"
+            ],
+            "mnemonic": "The captured pawn is on d5, but the capturing pawn lands on d6."
+        },
+        {
+            "word": "jaque",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "check, an attack on the king",
+                    "example": "Con la torre blanca en c2 y el rey negro en g7, Tc7+ da jaque por la séptima fila.",
+                    "tags": [
+                        "masculine"
+                    ]
+                }
+            ],
+            "forms": [
+                "jaques"
+            ],
+            "mnemonic": "«Dar jaque» means to give check. «Estar en jaque» means to be in check."
+        },
+        {
+            "word": "jaque mate",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "checkmate, a check with no legal escape",
+                    "example": "Tras 1. f3 e5 2. g4, las negras dan jaque mate con 2... Dh4#.",
+                    "tags": [
+                        "masculine"
+                    ]
+                }
+            ],
+            "mnemonic": "The # in Dh4# means mate. The D stands for dama."
+        },
+        {
+            "word": "ahogado",
+            "pos": [
+                "adjective"
+            ],
+            "senses": [
+                {
+                    "pos": "adjective",
+                    "definition": "stalemate, having no legal move while not in check",
+                    "example": "El rey negro está ahogado. No está en jaque y las negras no tienen ninguna jugada legal."
+                }
+            ],
+            "forms": [
+                "ahogada",
+                "ahogados",
+                "ahogadas"
+            ],
+            "mnemonic": "Ask whether the king is in check. That separates checkmate from stalemate."
+        },
+        {
+            "word": "tablas",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "draw, a game with no winner",
+                    "example": "Con solo los dos reyes en el tablero, la partida termina en tablas.",
+                    "tags": [
+                        "feminine",
+                        "plural"
+                    ]
+                }
+            ],
+            "mnemonic": "«Hacer tablas» means to draw a game."
+        },
+        {
+            "word": "rendirse",
+            "pos": [
+                "verb"
+            ],
+            "senses": [
+                {
+                    "pos": "verb",
+                    "definition": "to resign, conceding the game",
+                    "example": "Antes de rendirse, las negras buscan un último jaque.",
+                    "tags": [
+                        "pronominal"
+                    ]
+                }
+            ],
+            "forms": [
+                "me rindo",
+                "te rindes",
+                "se rinde",
+                "nos rendimos",
+                "os rendís",
+                "se rinden"
+            ]
+        },
+        {
+            "word": "apertura",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "opening, the first stage of a game",
+                    "example": "La apertura española empieza con 1. e4 e5 2. Cf3 Cc6 3. Ab5.",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "aperturas"
+            ],
+            "mnemonic": "The Spanish Opening is also called the Ruy López."
+        },
+        {
+            "word": "final",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "endgame, the last stage of a game with few pieces left",
+                    "example": "En este final, las blancas tienen rey y torre contra el rey solo.",
+                    "tags": [
+                        "masculine"
+                    ]
+                }
+            ],
+            "forms": [
+                "finales"
+            ],
+            "mnemonic": "In chess, the endgame is «el final»."
+        },
+        {
+            "word": "clavada",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "pin, an attack that ties a piece to a target behind it",
+                    "example": "Con d7 libre, el alfil blanco de b5 crea una clavada. Si el caballo negro de c6 se mueve, deja a su rey de e8 en jaque.",
+                    "tags": [
+                        "feminine"
+                    ]
+                }
+            ],
+            "forms": [
+                "clavadas"
+            ],
+            "mnemonic": "Trace the diagonal b5, c6, d7, e8."
+        },
+        {
+            "word": "ataque doble",
+            "pos": [
+                "noun"
+            ],
+            "senses": [
+                {
+                    "pos": "noun",
+                    "definition": "double attack, threatening two targets in one move",
+                    "example": "Desde c7, el caballo hace un ataque doble al rey de e8 y a la torre de a8.",
+                    "tags": [
+                        "masculine"
+                    ]
+                }
+            ],
+            "forms": [
+                "ataques dobles"
+            ],
+            "mnemonic": "A knight fork is one kind of double attack."
+        }
+    ]
+}
