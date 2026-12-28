@@ -1,0 +1,31 @@
+{
+  "format": "wmkeyboard-plugin",
+  "version": 1,
+  "id": "com.wasimaster.regex",
+  "name": "Regex",
+  "pluginVersion": "1.0.0",
+  "tool": {
+    "icon": "assets/icon.svg",
+    "tile": true,
+    "float": true,
+    "keyword": "regex",
+    "chip": true,
+    "color": "#00897B",
+    "fullBleed": true
+  },
+  "author": "Wasi Master",
+  "description": "Write and test regular expressions. Shows the matches and groups as you type, replaces with $1 and named groups, explains a pattern part by part, and has keys to build one, common patterns, your saved ones and a syntax list to search. Python's regex syntax, all on the phone.",
+  "apiVersion": 5,
+  "language": "python",
+  "entry": "main.py",
+  "permissions": [
+    "storage",
+    "selection",
+    "clipboard.write",
+    "field.write",
+    "field.read"
+  ],
+  "actions": [
+    {"id": "replace", "name": "Regex replace", "icon": "find_replace"}
+  ]
+}

@@ -613,12 +613,105 @@ def generate_math_mode_preview():
     print(f"Generated {out_file.relative_to(ROOT)}")
 
 
+# -----------------------------------------------------------------------------
+# REGEX PREVIEW
+# -----------------------------------------------------------------------------
+def generate_regex_tool_preview():
+    w, h = 1080, 900
+    canvas = create_gradient_background(w, h, [(9, 20, 24), (12, 46, 52), (45, 212, 191, 40), (56, 189, 248, 30)])
+    draw = ImageDraw.Draw(canvas)
+
+    title = ImageFont.truetype(INTER_PATH, 42)
+    sub = ImageFont.truetype(INTER_PATH, 19)
+    small = ImageFont.truetype(INTER_PATH, 14)
+    label = ImageFont.truetype(INTER_PATH, 17)
+    bold = ImageFont.truetype(INTER_PATH, 17)
+    bold.set_variation_by_axes([14, 700])
+    mono = ImageFont.truetype(MONO_PATH, 20)
+    white, grey, teal = (248, 250, 252), (148, 163, 184), (94, 234, 212)
+    field, line = (24, 40, 48), (51, 75, 85)
+
+    badge = make_badge_pill("PYTHON PLUGIN  •  REGULAR EXPRESSIONS", small, teal, (9, 20, 24, 230), (45, 212, 191, 120))
+    canvas.paste(badge, (60, 45), badge)
+    draw.text((60, 95), "Regex", fill=white, font=title)
+    draw.text((60, 150), "Write a pattern, see what it matches, and replace it", fill=grey, font=sub)
+    draw.rounded_rectangle([60, 195, 1020, 850], radius=20, fill=(9, 20, 26, 235), outline=line, width=2)
+
+    left, right = 80, 1000
+    draw.text((left + 5, 212), "Pattern", fill=grey, font=small)
+    draw.rounded_rectangle([left, 236, right, 284], radius=12, fill=field, outline=(45, 212, 191), width=2)
+    draw.text((left + 16, 246), r"(?P<user>[\w.]+)@([\w-]+\.\w+)", fill=white, font=mono)
+
+    x = left
+    for name, on in (("Ignore case", True), ("Multiline", False), ("Dot takes line ends", False), ("Verbose", False)):
+        wide = int(draw.textlength(name, font=label)) + 36
+        draw.rounded_rectangle([x, 298, x + wide, 334], radius=18, fill=(15, 118, 110) if on else field, outline=line)
+        draw.text((x + 18, 305), name, fill=white if on else grey, font=label)
+        x += wide + 12
+    draw.text((left + 5, 346), "2 matches", fill=(74, 222, 128), font=label)
+
+    pages = ("Test", "Replace", "Explain", "Build", "Patterns", "Syntax")
+    share = (right - left) // len(pages)
+    draw.rounded_rectangle([left, 378, right, 422], radius=22, fill=field, outline=line)
+    for i, name in enumerate(pages):
+        if i == 0:
+            draw.rounded_rectangle([left + 3, 381, left + share, 419], radius=19, fill=(15, 118, 110))
+        wide = draw.textlength(name, font=label)
+        draw.text((left + share * i + (share - wide) / 2, 389), name, fill=white if i == 0 else grey, font=label)
+
+    draw.rounded_rectangle([left, 440, right, 560], radius=14, fill=field, outline=line)
+    draw.text((left + 20, 454), "MATCHES IN THE TEXT", fill=grey, font=small)
+
+    def marked(x, y, pieces):
+        for text, hit in pieces:
+            wide = draw.textlength(text, font=bold if hit else label)
+            if hit:
+                # The panel's own marks, ⟦ and ⟧, which the font doesn't have.
+                x += 2
+                for bar, tip in ((x, 7), (x + 3, 4), (x + wide + 14, -4), (x + wide + 17, -7)):
+                    draw.line([bar, y + 2, bar, y + 22], fill=white)
+                    draw.line([bar, y + 2, bar + tip, y + 2], fill=white)
+                    draw.line([bar, y + 22, bar + tip, y + 22], fill=white)
+                draw.text((x + 9, y), text, fill=white, font=bold)
+                x += wide + 20
+            else:
+                draw.text((x, y), text, fill=(203, 213, 225), font=label)
+                x += wide
+
+    marked(left + 20, 484, [("Write to ", False), ("sam.lee@example.com", True), (" or see example.com/help.", False)])
+    marked(left + 20, 518, [("For orders: ", False), ("Shop@example.org", True), (", from 9:30.", False)])
+
+    y = 576
+    for whole, groups, place in (("sam.lee@example.com", "1 user: sam.lee  ·  2: example.com", "9 to 28"),
+                                 ("Shop@example.org", "1 user: Shop  ·  2: example.org", "66 to 82")):
+        draw.rounded_rectangle([left, y, right, y + 64], radius=12, fill=(14, 28, 35), outline=line)
+        draw.text((left + 20, y + 9), whole, fill=white, font=label)
+        draw.text((left + 20, y + 36), groups, fill=grey, font=small)
+        draw.text((right - 20 - draw.textlength(place, font=small), y + 24), place, fill=grey, font=small)
+        y += 74
+
+    half = (right - left - 20) // 2
+    for x, head, first, second in (
+        (left, "REPLACE WITH", "$2: ${user}", "example.com: sam.lee"),
+        (left + half + 20, "EXPLAIN", r"[\w.]+", "One of a letter, digit or _, “.”, once or more"),
+    ):
+        draw.rounded_rectangle([x, y + 4, x + half, y + 112], radius=14, fill=field, outline=line)
+        draw.text((x + 20, y + 16), head, fill=grey, font=small)
+        draw.text((x + 20, y + 42), first, fill=teal, font=mono)
+        draw.text((x + 20, y + 76), second, fill=white, font=label)
+
+    out_file = PREVIEWS_DIR / "regex-tool-grid.jpg"
+    canvas.convert("RGB").save(out_file, "JPEG", quality=95)
+    print(f"Generated {out_file.relative_to(ROOT)}")
+
+
 def main():
     PREVIEWS_DIR.mkdir(exist_ok=True)
     generate_cipher_tool_preview()
     generate_ui_kitchen_sink_preview()
     generate_text_tools_preview()
     generate_math_mode_preview()
+    generate_regex_tool_preview()
 
 
 if __name__ == "__main__":

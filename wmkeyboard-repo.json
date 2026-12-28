@@ -9,7 +9,7 @@
     "author": "Wasi Master",
     "homepage": "https://github.com/wasi-master/wmkeyboard-addon-repository",
     "icon": "icon.png",
-    "updatedAt": "2026-12-02"
+    "updatedAt": "2026-12-28"
   },
   "addons": [
     {
@@ -2331,6 +2331,31 @@
       "sha256": "984e8af435336170c61bc5a3387e8695beb4e4da96ba713e387ab11214182c7b",
       "sizeBytes": 4456,
       "minAppVersion": 46,
+      "license": "MIT",
+      "licenseFile": "plugins/LICENSE.txt"
+    },
+    {
+      "id": "regex-tool",
+      "type": "plugin",
+      "name": "Regex",
+      "version": "1.0.0",
+      "author": "Wasi Master",
+      "description": "Write and test regular expressions on your phone. See the matches and their groups as you type, replace with $1 or named groups, and read what each part of a pattern does. There are keys to build one, common patterns for emails, links, dates and more, your own saved ones, and a syntax list to search. Take the text from the field you're writing in and put the result back, or run your last replacement on selected text. A pattern that would never end is stopped. Python's regex syntax, and nothing leaves your phone.",
+      "tags": [
+        "regex",
+        "regular expressions",
+        "find and replace",
+        "developer",
+        "text",
+        "plugin"
+      ],
+      "path": "plugins/regex-tool.wmplugin",
+      "sha256": "b9dd3e23fb754fd0478a4e9911042f60afbc5d8b9dd5f1c20ec8ad4736e4bebe",
+      "sizeBytes": 27880,
+      "previews": [
+        "previews/regex-tool-grid.jpg"
+      ],
+      "minAppVersion": 51,
       "license": "MIT",
       "licenseFile": "plugins/LICENSE.txt"
     },
