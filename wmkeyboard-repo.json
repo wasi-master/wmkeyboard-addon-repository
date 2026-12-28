@@ -1253,7 +1253,7 @@
       "id": "noto-emoji-3d",
       "type": "emoji_font",
       "name": "Noto Emoji 3D",
-      "version": "2.57.0",
+      "version": "2.57.1",
       "author": "Google",
       "description": "Google's new 3D emoji, with the same coverage as Noto Color Emoji. Google publishes them in a format Android cannot draw, so this build moves the pictures into Noto Color Emoji's bitmap font.",
       "tags": [
@@ -1264,8 +1264,8 @@
         "3d"
       ],
       "path": "fonts/noto-emoji-3d.ttf",
-      "sha256": "8cbf0aede573929f7714a5df999ebf6eded8b87d0ca651ea444b18449ab4e58b",
-      "sizeBytes": 18735852,
+      "sha256": "9701125faf17308ef6460845b506aca9d51137f86a13c23f9190063dfcda84b0",
+      "sizeBytes": 18735060,
       "previews": [
         "previews/noto-emoji-3d.jpg"
       ],
