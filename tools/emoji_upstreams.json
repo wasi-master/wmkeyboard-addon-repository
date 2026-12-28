@@ -29,7 +29,7 @@
   },
   "noto-emoji-3d": {
     "repo": "googlefonts/noto-emoji",
-    "tag": "v2026-09-24-unicode18_0"
+    "tag": "rebuild-wrong-sequence-pictures"
   },
   "tossface": {
     "repo": "toss/tossface",
